@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AREAN Stations · Design 5 · Ledger (v2)</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="assets/base-5.css">
+<style>
+/* Design 5 v2 — Ledger. The executive, finance-first read: midnight rail, AREAN's gold as the only
+   accent (rules and markers, never small text on white), figures in Newsreader, ruled sections
+   instead of boxed cards, square corners. Components live in assets/base-5.css; tokens here. */
+:root{
+  --bg:#FBFAF7; --surface:#FFFFFF; --surface-2:#F3F2EE;
+  --ink:#0E1A47; --accent:#16255F; --rail:#0E1A47;
+  --muted:#535D7C; --faint:#8D95AB; --line:#DAD9D3; --grid:#E7E6E0;
+  --gold:#D4AF37; --gold-l:#F6E7B0; --gold-d:#A67C1B;
+  --good:#1B5E20; --bad:#B71C1C; --warn:#8A6100; --focus:#0B7FB5;
+  --chart-1:#0E1A47; --chart-2:#7E89A8; --tank-fill:#16255F;
+  --c1:#0E1A47; --c2:#0B7FB5; --c3:#D4AF37; --c4:#9AA6C4;
+  --r:2px; --side-w:240px;
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip"></a>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="#"><img src="assets/arean-logo-light.png" alt="AREAN"><span data-t="product"></span></a>
+    <nav data-c="nav"></nav>
+    <div class="side-foot" data-c="sidefoot"></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <a class="top-brand" href="#"><img src="assets/arean-logo.png" alt="AREAN"></a>
+      <div data-c="tools"></div>
+    </header>
+    <nav class="mnav" data-c="mnav"></nav>
+    <main class="content" id="main">
+      <div data-c="pagehead"></div>
+      <div data-c="meta"></div>
+      <div data-c="kpis"></div>
+      <section class="sec sec-queue" data-p="queue"></section>
+      <div class="cols">
+        <div class="col-main">
+          <section class="sec" data-p="chart"></section>
+          <section class="sec" data-p="stations"></section>
+          <section class="sec" data-p="dayclose"></section>
+          <section class="sec" data-p="rollout"></section>
+          <section class="sec" data-p="pumps"></section>
+        </div>
+        <div class="col-side">
+          <section class="sec" data-p="statement"></section>
+          <section class="sec" data-p="grades"></section>
+          <section class="sec" data-p="wetstock"></section>
+          <section class="sec" data-p="payments"></section>
+          <section class="sec" data-p="prices"></section>
+          <section class="sec" data-p="tanks"></section>
+        </div>
+      </div>
+      <footer data-c="foot"></footer>
+    </main>
+  </div>
+</div>
+<script src="assets/mock-5.js"></script>
+</body>
+</html>

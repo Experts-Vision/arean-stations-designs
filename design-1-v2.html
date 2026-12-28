@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AREAN Stations · Design 1 v2 · Navy rail</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/base-1.css">
+<!-- Design 1 v2 — Navy rail. The current portal layout, re-skinned and tightened: AREAN navy
+     rail, white work surface, the logo's cyan→blue gradient reserved for the active nav item
+     and the primary action. Tokens, components and states live in assets/base-1.css; sample
+     content and renderers in assets/mock-1.js. -->
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip"></a>
+<div class="shell" id="shell">
+  <aside class="side" id="side">
+    <div class="brand">
+      <img class="logo-full" src="assets/arean-logo-light.png" alt="AREAN">
+      <img class="logo-mark" src="assets/arean-mark.png" alt="AREAN">
+      <span class="brand-name" data-t="product"></span>
+    </div>
+    <nav data-c="nav" aria-label="Main"></nav>
+    <div data-c="sidefoot"></div>
+  </aside>
+  <div class="scrim" data-act="menu" aria-hidden="true"></div>
+  <div class="main">
+    <header class="top" data-c="tools"></header>
+    <main class="content" id="main" tabindex="-1">
+      <div data-c="pagehead"></div>
+      <div data-c="tabs"></div>
+      <div class="g">
+        <section class="card span-8" data-p="queue"></section>
+        <section class="card span-4" data-p="network"></section>
+      </div>
+      <div data-c="kpis"></div>
+      <div class="g">
+        <section class="card span-8" data-p="chart"></section>
+        <section class="card span-4" data-p="grades"></section>
+        <section class="card span-8" data-p="pumps"></section>
+        <section class="card span-4" data-p="shifts"></section>
+        <section class="card span-12" data-p="tanks"></section>
+        <section class="card span-8" data-p="stations"></section>
+        <div class="stack span-4">
+          <section class="card" data-p="payments"></section>
+          <section class="card" data-p="rollout"></section>
+        </div>
+      </div>
+      <footer data-c="foot"></footer>
+    </main>
+  </div>
+</div>
+<script src="assets/mock-1.js"></script>
+</body>
+</html>

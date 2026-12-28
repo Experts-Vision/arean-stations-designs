@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AREAN Stations · Design 3.b v2 · Control room, white</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="assets/base-3.css">
+<link rel="stylesheet" href="assets/light-3b.css">
+<style>
+/* Design 3.b v2 — Control room, white. Same console as design 3 (same layout, content and script)
+   on white panels, for bright offices and day shifts.
+   Tokens live here; structure is in assets/base-3.css, light-only overrides in assets/light-3b.css.
+   Brand: navy #0E1A47, midnight #16255F, gradient #00E6D0 → #00A8F3, deep blue #0B7FB5, gold #D4AF37. */
+:root{
+  color-scheme:light;
+  --bg:#F3F6FA;
+  --rail:#FFFFFF;
+  --panel:#FFFFFF;         /* hairline panels */
+  --tile:#F8FAFD;          /* tiles inside a panel */
+  --tile-hi:#EEF3FA;       /* hover */
+  --well:#E4EAF3;          /* gauges, tracks */
+  --ink:#0E1A47; --ink-2:#2F3B66; --muted:#56607F; --dim:#626C8C;
+  --line:#DFE5EE; --line-2:#BFC9DA; --grid:#E8EDF4;
+  --accent:#0A6E9E; --accent-2:#00A8F3; --accent-fill:linear-gradient(135deg,#00E6D0,#00A8F3); --on-accent:#06102E;
+  --chart-1:#0B7FB5; --chart-2:#8792B2;
+  --c1:#00BFAE; --c2:#0B7FB5; --c3:#16255F; --c4:#D4AF37;
+  --good:#256B2A; --bad:#C62828; --warn:#855000; --danger:#C62828;
+  --r:10px; --r-sm:8px; --gap:16px; --side-w:88px;
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="overview"></a>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="#" aria-label="AREAN"><img src="assets/arean-mark.png" alt="AREAN"></a>
+    <nav data-c="nav" data-tl="mainNav"></nav>
+  </aside>
+  <div class="main">
+    <header class="top"><span class="name" data-t="product"></span><div data-c="tools"></div></header>
+    <main class="content" id="main">
+      <div data-c="pagehead"></div>
+      <section class="card queue" data-c="queue"></section>
+      <div data-c="kpis"></div>
+      <div class="g">
+        <section class="card span-8" data-p="pumps"></section>
+        <section class="card span-4" data-p="tanks"></section>
+        <section class="card span-8" data-p="chart"></section>
+        <section class="card span-4" data-p="prices"></section>
+        <section class="card span-12" data-p="stations"></section>
+        <section class="card span-6" data-p="txs"></section>
+        <section class="card span-6" data-p="shift"></section>
+        <section class="card span-6" data-p="grades"></section>
+        <section class="card span-6" data-p="payments"></section>
+      </div>
+      <footer class="foot" data-c="foot"></footer>
+    </main>
+  </div>
+</div>
+<script src="assets/mock-3.js"></script>
+</body>
+</html>
