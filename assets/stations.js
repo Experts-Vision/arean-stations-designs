@@ -1,9 +1,8 @@
-/* Sample content + renderers for design-1-v2.html ("Navy rail", second version).
-   Forked from assets/mock.js: same headline figures, richer components.
-   Fills every [data-c], [data-p] and [data-t] slot, in Arabic (default) or English.
-   URL parameters: ?lang=en|ar overrides the stored language, ?embed=1 hides the design
-   switcher, ?rail=mini|full forces the rail state, ?pumps=list opens the pump table view,
-   ?cmp=w compares with last Friday, ?ack=q1,q2:r1 presets queue acknowledgements (for screenshots). */
+/* Sample content + renderers for index.html (AREAN Stations overview).
+   Fills every [data-c], [data-p] and [data-t] slot, in Arabic (default) or English, and switches
+   between the white and the dark mode (html[data-theme]; the first paint is set in index.html).
+   URL parameters: ?mode=light|dark, ?lang=ar|en, ?pumps=list opens the pump table view,
+   ?cmp=w compares with last Friday, ?ack=q1,q2:r1 presets queue acknowledgements. */
 (function () {
   'use strict';
 
@@ -13,7 +12,6 @@
   try { lang = sessionStorage.getItem('arean.mock.lang') || 'ar'; } catch (e) { /* file:// may block storage */ }
   var forced = (qs.match(/[?&]lang=(ar|en)\b/) || [])[1];
   if (forced) lang = forced;
-  else if (/[?&]embed=1/.test(location.search)) lang = 'ar'; /* index previews are always Arabic */
 
   var T = {
     product: ['أرين للمحطات', 'AREAN Stations'],
@@ -24,9 +22,8 @@
     assets: ['الأصول', 'Assets'], users: ['المستخدمون', 'Users'], reports: ['التقارير', 'Reports'],
     audit: ['سجل التدقيق', 'Audit log'], preferences: ['التفضيلات', 'Preferences'],
     configurations: ['الإعدادات', 'Configurations'],
-    grpMonitor: ['المتابعة', 'Monitor'], grpRun: ['التشغيل', 'Operate'], grpAdmin: ['الإدارة', 'Administer'],
-    collapse: ['طيّ القائمة', 'Collapse menu'], expand: ['توسيع القائمة', 'Expand menu'],
-    openMenu: ['فتح القائمة', 'Open menu'],
+    mainNav: ['التنقل الرئيسي', 'Main navigation'],
+    modeGroup: ['وضع العرض', 'Display mode'], light: ['أبيض', 'White'], dark: ['داكن', 'Dark'],
     stationsConnected: ['محطة متصلة', 'stations online'],
     lastSync: ['آخر مزامنة', 'Last sync'],
     search: ['ابحث عن محطة، مضخة، خزان، رقم معاملة…', 'Search station, pump, tank, transaction no.…'],
@@ -193,12 +190,12 @@
     chevDown: 'M6 9l6 6 6-6',
     chevSide: 'M9 6l6 6-6 6',
     arrowSide: 'M5 12h14M13 6l6 6-6 6',
-    menu: 'M4 7h16M4 12h16M4 17h16',
     refresh: 'M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5',
     help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2',
     x: 'M6 6l12 12M18 6L6 18',
     clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
-    sidebar: 'M4 5h16v14H4zM9 5v14',
+    sun: 'M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4',
+    moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z',
     pin: 'M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
     up: 'M12 19V5M6 11l6-6 6 6',
     down: 'M12 5v14M6 13l6 6 6-6',
@@ -235,11 +232,7 @@
     { k: 'txns', v: n(1980), u: '', d: -1.8, w: -3.2, p: 2016, i: 'operations', sp: [9, 8, 8, 7, 8, 10, 12, 13, 12, 11, 10, 10, 11, 10, 9, 9, 9] },
     { k: 'grossProfit', v: n(14650), u: 'sar', d: 6.2, w: 2.8, p: 13795, i: 'trend', sp: [2, 2, 1, 1, 2, 4, 7, 9, 9, 8, 8, 9, 11, 10, 9, 10, 12] }
   ];
-  var NAV = [
-    ['grpMonitor', ['overview', 'analytics']],
-    ['grpRun', ['operations', 'assets', 'reports']],
-    ['grpAdmin', ['users', 'audit', 'preferences', 'configurations']]
-  ];
+  var NAV = ['overview', 'analytics', 'operations', 'assets', 'users', 'reports', 'audit', 'preferences', 'configurations'];
   var GRADES = [['91', 52, 30368], ['95', 24, 14016], ['diesel', 21, 12264], ['98', 3, 1752]];
   var PAYS = [['mada', 46, 56994], ['cash', 27, 33453], ['credit', 15, 18585], ['fleet', 12, 14868]];
   /* name, city, online, sales, litres, txns, change vs yesterday (%), health [controller, ATG, POS, uplink], 7-day uptime */
@@ -309,29 +302,22 @@
     return '≈ ' + num(h) + ' ' + t('hrs');
   }
 
+  function mode() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+
   var R = {
-    nav: function () {
-      var first = true;
-      return NAV.map(function (g) {
-        return '<div class="nav-group"><div class="nav-label"><span>' + t(g[0]) + '</span></div>' + g[1].map(function (k) {
-          var on = first; first = false;
-          return '<a href="#" class="nav-item' + (on ? ' is-active' : '') + '"' + (on ? ' aria-current="page"' : '') + ' title="' + t(k) + '">' + ico(k) + '<span>' + t(k) + '</span></a>';
-        }).join('') + '</div>';
+    nav: function (el) {
+      el.setAttribute('aria-label', t('mainNav'));
+      return NAV.map(function (k, i) {
+        return '<a href="#" class="nav-item' + (i ? '' : ' is-active') + '"' + (i ? '' : ' aria-current="page"') + '>' + ico(k) + '<span>' + t(k) + '</span></a>';
       }).join('');
     },
-    sidefoot: function () {
-      var dots = '';
-      for (var i = 0; i < 12; i++) dots += '<i' + (i === 11 ? ' class="off"' : '') + '></i>';
-      return '<div class="sync"><div class="sync-top">' + ico('signal') + '<div><b>' + num('11 / 12') + ' ' + t('stationsConnected') + '</b>' +
-        '<small>' + t('lastSync') + ' ' + num(NOW) + '</small></div></div><div class="sync-dots" aria-hidden="true">' + dots + '</div></div>' +
-        '<button class="rail-toggle" type="button" data-act="rail" aria-label="' + t('collapse') + '" title="' + t('collapse') + '">' + ico('sidebar') + '<span>' + t('collapse') + '</span></button>';
-    },
     tools: function () {
-      return '<button class="tool menu-btn" type="button" data-act="menu" aria-label="' + t('openMenu') + '">' + ico('menu') + '</button>' +
-        '<img class="top-mark" src="assets/arean-mark.png" alt="AREAN">' +
-        '<nav class="crumbs" aria-label="Breadcrumb"><a href="#">' + t('product') + '</a>' + ico('chevSide', 'flip') + '<span aria-current="page">' + t('overview') + '</span></nav>' +
+      return '<nav class="crumbs" aria-label="Breadcrumb"><a href="#">' + t('product') + '</a>' + ico('chevSide', 'flip') + '<span aria-current="page">' + t('overview') + '</span></nav>' +
         '<span class="spacer"></span>' +
         '<label class="search" for="q">' + ico('search') + '<input id="q" type="search" placeholder="' + t('search') + '"><kbd>Ctrl K</kbd></label>' +
+        '<div class="modes" role="group" aria-label="' + t('modeGroup') + '">' + [['light', 'sun'], ['dark', 'moon']].map(function (m) {
+          return '<button type="button" data-act="mode" data-v="' + m[0] + '" aria-pressed="' + (mode() === m[0]) + '" aria-label="' + t(m[0]) + '" title="' + t(m[0]) + '">' + ico(m[1]) + '<span>' + t(m[0]) + '</span></button>';
+        }).join('') + '</div>' +
         '<button class="tool lang" type="button" data-act="lang">' + ico('globe') + '<span>' + t('otherLang') + '</span></button>' +
         '<button class="tool" type="button" aria-label="' + t('help') + '" title="' + t('help') + '">' + ico('help') + '</button>' +
         '<button class="tool" type="button" aria-label="' + t('notifications') + ' (3)" title="' + t('notifications') + '">' + ico('bell') + '<i class="badge">3</i></button>' +
@@ -613,47 +599,19 @@
     tip.style.left = left + 'px'; tip.style.top = top + 'px';
   }
 
-  var railPref = /[?&]rail=mini/.test(qs) ? true : /[?&]rail=full/.test(qs) ? false : null;
-  function applyRail() {
-    var shell = document.getElementById('shell');
-    if (!shell) return;
-    var mobile = window.matchMedia('(max-width:860px)').matches;
-    var mini = !mobile && (railPref != null ? railPref : window.matchMedia('(max-width:1180px)').matches);
-    shell.classList.toggle('rail-mini', mini);
-    if (!mobile) shell.classList.remove('menu-open');
-    var btn = shell.querySelector('.rail-toggle');
-    if (btn) {
-      var label = t(mini ? 'expand' : 'collapse');
-      btn.setAttribute('aria-label', label); btn.title = label; btn.setAttribute('aria-expanded', String(!mini));
-      btn.querySelector('span').textContent = label;
-    }
-  }
-
   function render() {
     var root = document.documentElement;
     root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     each('[data-p]', function (el) { el.innerHTML = panel(el.getAttribute('data-p')); });
     each('[data-c]', function (el) { el.innerHTML = R[el.getAttribute('data-c')](el); });
     each('[data-t]', function (el) { el.textContent = t(el.getAttribute('data-t')); });
-    applyRail();
     drawChart();
-  }
-
-  function switcher() {
-    var here = (location.pathname.match(/design-(\db?)-v2\.html/) || [])[1];
-    var bar = document.createElement('nav');
-    bar.className = 'mock-sw'; bar.setAttribute('aria-label', 'Designs');
-    var h = '<a href="index.html" title="All designs">⌂</a><span>Design</span>';
-    ['1', '2', '3', '3b', '4', '5'].forEach(function (d) { h += '<a href="design-' + d + '-v2.html"' + (d === here ? ' class="on" aria-current="page"' : '') + '>' + d.replace('b', '.b') + '</a>'; });
-    bar.innerHTML = h + '<button type="button" data-act="lang">AR / EN</button>';
-    document.body.appendChild(bar);
   }
 
   /* Re-render a panel and put keyboard focus back on the control that was used. */
   function repaintKeep(key, sel) { repaint(key); var el = sel && document.querySelector(sel); if (el) el.focus(); }
 
   document.addEventListener('click', function (e) {
-    var shell = document.getElementById('shell');
     var act = e.target.closest('[data-act]');
     var kind = act && act.getAttribute('data-act'), v = act && act.getAttribute('data-v');
     if (kind === 'lang') {
@@ -662,8 +620,12 @@
       render();
       return;
     }
-    if (kind === 'rail') { railPref = !shell.classList.contains('rail-mini'); applyRail(); setTimeout(drawChart, 220); return; }
-    if (kind === 'menu') { shell.classList.toggle('menu-open'); return; }
+    if (kind === 'mode') {
+      document.documentElement.setAttribute('data-theme', v);
+      try { sessionStorage.setItem('arean.mock.mode', v); } catch (err) { /* ignore */ }
+      each('[data-act="mode"]', function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
+      return;
+    }
     if (kind === 'qcat') { qcat = v; repaintKeep('queue', '[data-act="qcat"][data-v="' + v + '"]'); return; }
     if (kind === 'ack') { ack[v] = ack[v] === 'pick' ? null : 'pick'; repaintKeep('queue', '[data-act="ack"][data-v="' + v + '"]'); return; }
     if (kind === 'reason') { var p = v.split(':'); ack[p[0]] = p[1]; repaintKeep('queue', '[data-act="unack"][data-v="' + p[0] + '"]'); return; }
@@ -677,7 +639,6 @@
       repaintKeep('stations', '[data-sort="' + col + '"]');
       return;
     }
-    if (shell && shell.classList.contains('menu-open') && e.target.closest('.nav-item')) shell.classList.remove('menu-open');
     var a = e.target.closest('a[href="#"]');
     if (a) e.preventDefault();
   });
@@ -695,13 +656,12 @@
       var q = document.getElementById('q');
       if (q) { e.preventDefault(); q.focus(); }
     }
-    if (e.key === 'Escape') { var shell = document.getElementById('shell'); if (shell) shell.classList.remove('menu-open'); }
   });
 
   var resizeT;
   window.addEventListener('resize', function () {
     clearTimeout(resizeT);
-    resizeT = setTimeout(function () { applyRail(); drawChart(); }, 80);
+    resizeT = setTimeout(function () { drawChart(); }, 80);
   });
 
   /* The unpaid-sale timer keeps counting; it is text only, so it is safe under reduced motion. */
@@ -712,6 +672,4 @@
 
   render();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (CH) { CH.i = -1; point(CH.last); } });
-  if (!/[?&]embed=1/.test(qs)) switcher();
-  else document.body.style.paddingBottom = '0';
 })();
